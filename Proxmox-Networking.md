@@ -15,7 +15,7 @@ I can't currently add VM's to my Proxmox because there's no network bridge. We'r
 
 ***
 # Configuring a Network Bridge
-**Source: [How to create a vm bridge?](https://forum.proxmox.com/threads/how-to-create-a-vm-bridge.79766/)
+**Source**: [How to create a vm bridge?](https://forum.proxmox.com/threads/how-to-create-a-vm-bridge.79766/)
 1. Node name -> System -> Network -> Create -> Linux Bridge    
 <img width="1033" height="437" alt="Screenshot 2025-11-22 at 3 23 49 PM" src="https://github.com/user-attachments/assets/1a768697-eb67-4785-a14e-25fe29883099" />    
 2. Configure    
