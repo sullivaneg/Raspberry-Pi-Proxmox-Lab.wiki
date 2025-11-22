@@ -20,7 +20,7 @@ I can't currently add VM's to my Proxmox because there's no network bridge. We'r
 <img width="1033" height="437" alt="Screenshot 2025-11-22 at 3 23 49 PM" src="https://github.com/user-attachments/assets/1a768697-eb67-4785-a14e-25fe29883099" />    
 2. Configure    
      
-<img width="603" height="252" alt="Screenshot 2025-11-22 at 3 31 08 PM" src="https://github.com/user-attachments/assets/fdf7da9e-1c73-4867-be08-a9cdac9f775c" />
+<img width="590" height="246" alt="image" src="https://github.com/user-attachments/assets/36005044-6637-49c7-bc02-fda587b7de78" />
     
 
 
