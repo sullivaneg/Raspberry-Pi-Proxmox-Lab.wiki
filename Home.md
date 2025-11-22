@@ -28,4 +28,4 @@ The goal of this project is to use a Raspberry Pi to host some lightweight VMs o
 ***
 # Table of Contents
 * [[Hardware and OS Installation]]
-* [[Initial Setup]]
+* [[ZFS Setup for SSDs]]
