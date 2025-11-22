@@ -1,4 +1,4 @@
-* Difference
+# Difference
 Raspberry Pi connect is a good option if you don't have a monitor and you're running Raspberry Pi OS (w/ a Desktop) since it allows you to screen share. Setting up RPI Connect requires a connection of some sort (ssh, monitor, etc.). Since I'm using a command line RPI OS, connecting shows me the same output as SSHing in. However I set both up to test.
 
 ***
