@@ -42,4 +42,5 @@ First part of Proxmox Project. Initial Hardware setup and OS Configuration.
 > * You can enable and disable telemetry. With it enabled Imager will phone home so Raspberry Pi can record the number of uses of each OS
 11. Save -> Would you like to apply OS Customization settings? **Yes**
 12. Yes to the warning (make sure there's nothing important on the SD card)
-
+13. Make sure the SD card ejected properly 
+14. Remove SD card and plug into Pi
