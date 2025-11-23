@@ -4,9 +4,6 @@ To set up a Rocky Linux VM on my Pxvirt server and install an open project serve
 ***
 # Setting up Rocky Linux VM
 1. Upload ISO to storage -> ISOs    
-     
-![Uploading Screenshot 2025-11-22 at 7.35.19 PM.png…]()    
-
 2. Right Click Node -> Create VM
 3. Click through configurations
 > **My Configurations**
@@ -87,10 +84,24 @@ To set up a Rocky Linux VM on my Pxvirt server and install an open project serve
 
 <img width="775" height="408" alt="Screenshot 2025-11-22 at 9 10 28 PM" src="https://github.com/user-attachments/assets/594a3fc0-e85e-4518-b741-481927534e06" />
 
-*  ```sudo docker compose down```
-* ```sudo docker compose up -d```
+* docker down then up
 
 <img width="916" height="419" alt="Screenshot 2025-11-22 at 9 15 56 PM" src="https://github.com/user-attachments/assets/31bf47a1-e74d-4ea4-acd7-4f4ca2e712e6" />
 
-* ```sudo docker compose down```
-* ```sudo docker compose up -d```
+* docker down then up
+     
+<img width="288" height="171" alt="Screenshot 2025-11-22 at 9 23 21 PM" src="https://github.com/user-attachments/assets/01b5adba-565a-455b-b507-78b503c2a8af" />     
+    
+* docker down then up
+* After checking web logs -> its the proxy having a hard time -> I added 6000/tcp to my firewall
+> * ```sudo firewall-cmd --zone=public --permanent --add-port=6000/tcp```
+
+* docker down then up -> Not working
+* sudo docker ps -> added ports 443/tcp 443/udp 2019/tcp and 80/tcp to firewall
+* down-up
+* Fixed: There was a mismatch where in my Caddyfile.Template web was listening at port 80 instead of 8080
+
+***
+
+# Success!
+<img width="1512" height="635" alt="Screenshot 2025-11-22 at 10 20 26 PM" src="https://github.com/user-attachments/assets/ee5a0d05-3d86-4081-8c6f-b6df0fe9781d" />
