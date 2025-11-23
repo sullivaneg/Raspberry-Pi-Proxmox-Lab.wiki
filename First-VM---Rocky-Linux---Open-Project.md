@@ -80,4 +80,17 @@ To set up a Rocky Linux VM on my Pxvirt server and install an open project serve
 4. ```sudo docker compose up -d```
 5. Success -> almost...
 
+## New Problem: 502 Bad Gateway
+* ```docker compose logs -n 100```
+* My reverse proxy can't connect -> maybe changing my port binding to only my LAN affected the ability to communicate out to the proxy
+* [Trusted Proxies Doc](https://caddyserver.com/docs/caddyfile/options#trusted-proxies)    
 
+<img width="775" height="408" alt="Screenshot 2025-11-22 at 9 10 28 PM" src="https://github.com/user-attachments/assets/594a3fc0-e85e-4518-b741-481927534e06" />
+
+*  ```sudo docker compose down```
+* ```sudo docker compose up -d```
+
+<img width="916" height="419" alt="Screenshot 2025-11-22 at 9 15 56 PM" src="https://github.com/user-attachments/assets/31bf47a1-e74d-4ea4-acd7-4f4ca2e712e6" />
+
+* ```sudo docker compose down```
+* ```sudo docker compose up -d```
