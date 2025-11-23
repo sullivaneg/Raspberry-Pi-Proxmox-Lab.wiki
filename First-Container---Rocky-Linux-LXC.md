@@ -37,6 +37,14 @@ Set up an Open Project server on a Rocky Linux LXC in Proxmox.
     
 <img width="559" height="208" alt="Screenshot 2025-11-22 at 3 19 24 PM" src="https://github.com/user-attachments/assets/2538dabe-25b3-4d51-b90b-7b0703eeada7" />     
     
-10. 
-
+10. Configure "Memory"
+    
+<img width="582" height="198" alt="Screenshot 2025-11-22 at 3 34 22 PM" src="https://github.com/user-attachments/assets/61e28014-8f53-4bb9-9453-189f6cc90686" />    
+    
+11. Configure "Network"
+    
+<img width="724" height="322" alt="image" src="https://github.com/user-attachments/assets/b6527705-2877-47a5-800f-c91b6e052a20" />    
+    
+12. Keep Defaults for DNS for now
+13. Confirm
 
