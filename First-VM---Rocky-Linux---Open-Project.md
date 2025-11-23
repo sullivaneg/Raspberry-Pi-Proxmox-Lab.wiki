@@ -105,3 +105,7 @@ To set up a Rocky Linux VM on my Pxvirt server and install an open project serve
 
 # Success!
 <img width="1512" height="635" alt="Screenshot 2025-11-22 at 10 20 26 PM" src="https://github.com/user-attachments/assets/ee5a0d05-3d86-4081-8c6f-b6df0fe9781d" />
+
+***
+TO DO
+# Reconfigure Caddy Proxy for SSL
