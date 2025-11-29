@@ -1,7 +1,7 @@
 # Objective
 Welcome to the Raspberry-Pi-Proxmox-Lab wiki!
 
-The goal of this project is to use a Raspberry Pi to host some lightweight VMs or LXC's using a ported version of Proxmox for ARM.
+The goal of this project is to use a Raspberry Pi to host some lightweight VMs or LXC's using a ported version of Proxmox for ARM. I'm doing this as an intro into proxmox and building a virtual network for my more high powered servers that I'm going to run a Proxmox homelab on.
 
 ***
 
