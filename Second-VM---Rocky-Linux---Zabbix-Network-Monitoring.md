@@ -42,10 +42,7 @@ The goal of this lab is to install an open source network monitoring tool called
 5. ```quit```
 
 ### Import Data
-1. ```cd database/mysql```
-2. ```mysql -uzabbix -p<password> zabbix < schema.sql 
-# stop here if you are creating database for Zabbix proxy mysql -uzabbix -p<password> zabbix < images.sql mysql -uzabbix -p<password> --default-character-set=utf8mb4 zabbix < data.sql
-
+1. ```
 
 
 
