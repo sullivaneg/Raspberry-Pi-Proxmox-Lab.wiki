@@ -34,4 +34,4 @@ The goal of this project is to use a Raspberry Pi to host some lightweight VMs o
 * [[Proxmox Networking]]
 * [[How to set up a LXC]]
 * [[First VM - Rocky Linux - Open Project]]
-* [[Second VM - pfsense]]
+* 
