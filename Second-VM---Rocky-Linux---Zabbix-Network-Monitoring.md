@@ -42,7 +42,7 @@ The goal of this lab is to install an open source network monitoring tool called
 5. ```quit```
 
 ### Import Data
-1. ```
+1. ```zcat /usr/share/zabbix/sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix```
 
 
 
