@@ -59,9 +59,65 @@ The goal of this lab is to install an open source network monitoring tool called
 4. ```sudo firewall-cmd --zone=public --permanent --add-port=80/tcp```
 5. ```sudo firewall-cmd --reload```
 
+<img width="841" height="722" alt="Screenshot 2025-11-30 at 12 26 28 AM" src="https://github.com/user-attachments/assets/27dfd11b-8891-4826-bb40-790d668b8f1c" /><br>
 
+6. ```sudo firewall-cmd --zone=public --permanent --add-service=zabbix-server```
+7. ```sudo firewall-cmd --reload```
+8. ```sudo systemctl enable Zabbix-server httpd php-fpm --now```
+9. Access Zabbix by <ip>/zabbix in a web browser<br>
+<img width="717" height="409" alt="Screenshot 2025-11-30 at 12 41 53 AM" src="https://github.com/user-attachments/assets/c82d87ba-a528-4c54-9e97-5f1f1041a857" />
 
+***
 
+# Zabbix Configuration
+1. Check Prerequisites<br>
+<img width="822" height="311" alt="Screenshot 2025-11-30 at 12 43 35 AM" src="https://github.com/user-attachments/assets/56df8ae7-73f8-4363-8ad6-350b961bc683" /><br>
+2. Configure DB Connection
+3. Settings<br>
+<img width="609" height="351" alt="Screenshot 2025-11-30 at 12 46 28 AM" src="https://github.com/user-attachments/assets/ca8ce28f-223c-4955-9042-1ae6841e5da7" /><br>
 
+### Encrypting Connections from Web Interface
+#### Create a self-signed certificate
+1. ```sudo mkdir -p /etc/zabbix/ssl && cd /etc/zabbix/ssl```
+2. ```sudo dnf install openssl -y```
+2. Generate CA Private Key -> ```sudo openssl genrsa -out ca.key 2048```
+3. Generate Certificate -> ```sudo openssl req -new -x509 -days 3650 -key ca.key -out ca.crt``` -> I used defaults
+4. Generate private key -> ```sudo openssl genrsa -out server.key 2048.​```
+5. Cert signing request -> ```sudo openssl req -new -key server.key -out server.csr``` (set CN=zabbix-server)
+6. Sign the certificate -> ```sudo openssl x509 -req -days 365 -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt```
+7. Generate frontend private key -> ```sudo openssl genrsa -out frontend.key 2048.```
+8. Generate frontend Cert-signing request: ```sudo openssl req -new -key frontend.key -out frontend.csr``` (set CN=zabbix-frontend)
+9. Sign front end cert -> ```sudo openssl x509 -req -days 365 -in frontend.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out frontend.crt```
+10. Set permissions -> ```sudo chown zabbix:zabbix *.key *.crt && sudo chmod 600 *.key && sudo chmod 644 *.crt```
+
+#### Change Config file
+1. ```sudo nano /etc/zabbix/zabbix_server.conf```
+2. Change config file<br>
+```    
+TLSFrontendAccept=cert
+TLSCAFile=/etc/zabbix/ssl/ca.crt
+TLSCertFile=/etc/zabbix/ssl/server.crt
+TLSKeyFile=/etc/zabbix/ssl/server.key    
+```
+3. ```sudo systemctl restart zabbix-server```
+
+### Configure TLS from the Web Interface
+<img width="596" height="403" alt="Screenshot 2025-11-30 at 1 12 10 AM" src="https://github.com/user-attachments/assets/b56df1e6-3120-44de-b5c4-68927aa45f25" />
+
+#### Troubleshooting
+1. ```cd /etc/zabbix/ssl``` -> ```sudo chown zabbix:zabbix server.key frontend.key ca.key```
+2. ```sudo chmod 600 server.key frontend.key ca.key```
+3. ```sudo chmod 644 server.crt frontend.crt ca.crt``` -> Nope
+4. Issue: I forgot this line in the config file: TLSFrontendAccept=cert
+5. Restart zabbix-server -> Still not working
+6. Changing Directory permissions:<br>
+<img width="684" height="504" alt="Screenshot 2025-11-30 at 1 48 00 AM" src="https://github.com/user-attachments/assets/10bc4202-5685-4ed3-a69e-cd586160eda6" /><br>
+7. I'm just going to copy everything to the apache root directory
+* I moved everything to my apache root directory and only changed the file path of the key file on the web interface and now it works! Writing this note in case it breaks later.<br>
+
+<img width="618" height="195" alt="Screenshot 2025-11-30 at 2 04 35 AM" src="https://github.com/user-attachments/assets/3921e529-05c0-47b5-97c4-b86ea6486ec2" />
+
+### Success
+<img width="990" height="478" alt="Screenshot 2025-11-30 at 2 11 45 AM" src="https://github.com/user-attachments/assets/cc3e8873-0902-4fc6-b385-5a46e76d0fc9" />
 
 
