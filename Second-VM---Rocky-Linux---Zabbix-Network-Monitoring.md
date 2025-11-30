@@ -5,14 +5,26 @@ The goal of this lab is to install an open source network monitoring tool called
 # Installation
 **[Documentation](https://www.zabbix.com/download?zabbix=7.4&os_distribution=rocky_linux&os_version=10&components=server_frontend_agent&db=mysql&ws=apache)**<br>
 1. Create New Rocky VM ([Entry](https://github.com/sullivaneg/Raspberry-Pi-Proxmox-Lab/wiki/First-VM---Rocky-Linux---Open-Project#setting-up-rocky-linux-vm)]
-2. Check and disable Zabbix packages provided by EPEL if it's installed. Edit /etc/yum.repos.d/epel.repo<br>
-```     
-[epel]
-...
-excludepkgs=zabbix*
-```    
-3. Install Rabbix repo
+2. Install Rabbix repo
   * ```sudo rpm -Uvh https://repo.zabbix.com/zabbix/7.4/release/rocky/10/noarch/zabbix-release-latest-7.4.el10.noarch.rpm```
   * ```sudo dnf clean all```
-4. Install Zabbix
+3. Install Zabbix server, frontend, agent
+  * ```sudo dnf install zabbix-server-mysql zabbix-web-mysql zabbix-apache-conf zabbix-sql-scripts zabbix-selinux-policy zabbix-agent```
+4. SELinux Configuration
+  * ```sudo setsebool -P httpd_can_connect_zabbix on```
+  * ```sudo setsebool -P httpd_can_network_connect_db on```
+
+## Database Creation
+**[Documentation](https://www.zabbix.com/documentation/7.4/en/manual/appendix/install/db_scripts)**<br>
+### Install MariaDB
+1. ```sudo dnf update -y```
+2. ```sudo dnf install -y mariadb-server```
+3. ```sudo systemctl enable --now mariadb```
+4. Checkpoint 1: Successfully Installed -> ```sudo systemctl status mariadb```<br>
+### Secure the Installation
+1. ```sudo mysql_secure_installation```
+
+
+
+
 
