@@ -16,14 +16,26 @@ The goal of this lab is to install an open source network monitoring tool called
 
 ## Database Creation
 **[Documentation](https://www.zabbix.com/documentation/7.4/en/manual/appendix/install/db_scripts)**<br>
+
 ### Install MariaDB
 1. ```sudo dnf update -y```
 2. ```sudo dnf install -y mariadb-server```
 3. ```sudo systemctl enable --now mariadb```
 4. Checkpoint 1: Successfully Installed -> ```sudo systemctl status mariadb```<br>
 <img width="923" height="176" alt="Screenshot 2025-11-29 at 10 53 21 PM" src="https://github.com/user-attachments/assets/04c7240b-317d-4204-a658-bbafce278f17" /><br>
+
 ### Secure the Installation
 1. ```sudo mysql_secure_installation```
+  * no current password
+  * set root password
+  * remove anonymous users
+  * disallow root login remotely
+  * remove test database
+  * reload privilege table
+2. ```sudo marinade -u root -p``` -> enter password
+
+### Create Database
+1. ```
 
 
 
