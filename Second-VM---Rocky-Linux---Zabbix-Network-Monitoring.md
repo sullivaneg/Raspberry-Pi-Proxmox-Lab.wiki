@@ -34,8 +34,17 @@ The goal of this lab is to install an open source network monitoring tool called
   * reload privilege table
 2. ```sudo marinade -u root -p``` -> enter password
 
-### Create Database
-1. ```
+### Create Database and User
+1. ```create database zabbix character set utf8mb4 collate utf8mb4_bin;```
+2. ```create user 'zabbix'@'localhost' identified by '<password>';```
+3. ```grant all privileges on zabbix.* to 'zabbix'@'localhost';```
+4. ```SET GLOBAL log_bin_trust_function_creators = 1;```
+5. ```quit```
+
+### Import Data
+1. ```cd database/mysql```
+2. ```mysql -uzabbix -p<password> zabbix < schema.sql 
+# stop here if you are creating database for Zabbix proxy mysql -uzabbix -p<password> zabbix < images.sql mysql -uzabbix -p<password> --default-character-set=utf8mb4 zabbix < data.sql
 
 
 
