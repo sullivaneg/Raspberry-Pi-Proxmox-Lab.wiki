@@ -41,8 +41,21 @@ The goal of this lab is to install an open source network monitoring tool called
 4. ```SET GLOBAL log_bin_trust_function_creators = 1;```
 5. ```quit```
 
-### Import Data
+### Import Database schema
 1. ```zcat /usr/share/zabbix/sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p zabbix```
+2. Disable log_bin_trust_function_creators option after importing database schema 
+  * mariadb -uroot -p
+  * set global log_bin_trust_function_creators = 0;
+  * quit
+
+### Configure the database for Zabbix Server
+1. ```sudo nano /etc/zabbix/zabbix_server.conf```
+2. ```DBPassword=password``` -> Make sure this is the zabbix user password
+
+## Start Zabbix Server and Agent Processes
+1. ```
+
+
 
 
 
