@@ -55,6 +55,10 @@ The goal of this lab is to install an open source network monitoring tool called
 ## Start Zabbix Server and Agent Processes
 1. ```systemctl restart zabbix-server zabbix-agent httpd php-fpm```
 2. ```systemctl enable zabbix-server zabbix-agent httpd php-fpm```
+3. ```sudo firewall-cmd --zone=public --permanent --add-service=http```
+4. ```sudo firewall-cmd --zone=public --permanent --add-port=80/tcp```
+5. ```sudo firewall-cmd --reload```
+
 
 
 
