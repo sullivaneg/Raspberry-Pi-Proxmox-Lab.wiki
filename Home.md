@@ -32,6 +32,7 @@ The goal of this project is to use a Raspberry Pi to host some lightweight VMs o
 * [[ZFS Setup for SSDs]]
 * [[Installing Proxmox (Pxvirt)]]
 * [[Proxmox Networking]]
+* [[Proxmox SSH Authentication]]
 * [[How to set up a LXC]]
 * [[First VM - Rocky Linux - Open Project]]
 * [[Second VM - Rocky Linux - Zabbix Network Monitoring]]
