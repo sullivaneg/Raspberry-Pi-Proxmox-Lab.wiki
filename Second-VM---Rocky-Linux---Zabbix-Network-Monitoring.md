@@ -53,7 +53,8 @@ The goal of this lab is to install an open source network monitoring tool called
 2. ```DBPassword=password``` -> Make sure this is the zabbix user password
 
 ## Start Zabbix Server and Agent Processes
-1. ```
+1. ```systemctl restart zabbix-server zabbix-agent httpd php-fpm```
+2. ```systemctl enable zabbix-server zabbix-agent httpd php-fpm```
 
 
 
